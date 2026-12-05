@@ -26,6 +26,7 @@ export function ConfirmDialog({
   const titleId = useId();
   const descriptionId = useId();
   const cancelButtonRef = useRef<HTMLButtonElement | null>(null);
+  const confirmButtonRef = useRef<HTMLButtonElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -44,6 +45,22 @@ export function ConfirmDialog({
       if (event.key === "Escape" && !isConfirming) {
         event.preventDefault();
         onCancel();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const cancelEl = cancelButtonRef.current;
+        const confirmEl = confirmButtonRef.current;
+        if (!cancelEl || !confirmEl) {
+          return;
+        }
+        if (event.shiftKey && document.activeElement === cancelEl) {
+          event.preventDefault();
+          confirmEl.focus();
+        } else if (!event.shiftKey && document.activeElement === confirmEl) {
+          event.preventDefault();
+          cancelEl.focus();
+        }
       }
     }
 
@@ -93,6 +110,7 @@ export function ConfirmDialog({
             {cancelLabel}
           </button>
           <button
+            ref={confirmButtonRef}
             type="button"
             disabled={isConfirming}
             onClick={onConfirm}
