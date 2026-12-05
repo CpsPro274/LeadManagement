@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { DeleteLeadButton } from "@/components/leads/DeleteLeadButton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import type { ApiErrorBody, PaginatedLeadsResponse } from "@/types/api";
 import {
@@ -418,6 +419,18 @@ export function LeadsTableClient() {
                           >
                             Edit
                           </Link>
+                          <DeleteLeadButton
+                            leadId={lead.id}
+                            leadName={lead.full_name}
+                            variant="link"
+                            onDeleted={() => {
+                              if (leads.length === 1 && urlPage > 1) {
+                                updateUrlParams({ page: urlPage - 1 });
+                              } else {
+                                setReloadNonce((n) => n + 1);
+                              }
+                            }}
+                          />
                         </div>
                       </td>
                     </tr>
@@ -471,6 +484,18 @@ export function LeadsTableClient() {
                     >
                       Edit
                     </Link>
+                    <DeleteLeadButton
+                      leadId={lead.id}
+                      leadName={lead.full_name}
+                      variant="link"
+                      onDeleted={() => {
+                        if (leads.length === 1 && urlPage > 1) {
+                          updateUrlParams({ page: urlPage - 1 });
+                        } else {
+                          setReloadNonce((n) => n + 1);
+                        }
+                      }}
+                    />
                   </div>
                 </li>
               ))}
