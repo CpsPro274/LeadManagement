@@ -7,8 +7,8 @@ import type { Database } from "@/types/database";
  * Creates a per-request Supabase client for Server Components and Route Handlers.
  */
 export async function createClient() {
-  const { url, anonKey } = getSupabaseEnv();
   const cookieStore = await cookies();
+  const { url, anonKey } = getSupabaseEnv();
 
   return createServerClient<Database>(url, anonKey, {
     cookies: {
